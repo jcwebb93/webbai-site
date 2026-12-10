@@ -52,6 +52,42 @@
     if (known) enquirySelect.value = enquiry;
   }
 
+  /* ---- Pricing: highlight the card most recently clicked into ----
+     The highlight and the filled Enquire button follow the visitor's last
+     click (or keyboard focus) on a card. The choice is kept in
+     sessionStorage, so it survives moving around the site in the same tab
+     and is gone when the tab closes. It never leaves the browser. */
+  var priceCards = Array.prototype.slice.call(document.querySelectorAll('.price-card[data-plan]'));
+  if (priceCards.length) {
+    var planKey = 'webbai:pricing-card';
+
+    var highlight = function (card) {
+      priceCards.forEach(function (c) {
+        var on = c === card;
+        c.classList.toggle('featured', on);
+        var cta = c.querySelector('.btn');
+        if (cta) {
+          cta.classList.toggle('btn-primary', on);
+          cta.classList.toggle('btn-secondary', !on);
+        }
+      });
+    };
+
+    priceCards.forEach(function (card) {
+      var pick = function () {
+        highlight(card);
+        try { sessionStorage.setItem(planKey, card.getAttribute('data-plan')); } catch (e) {}
+      };
+      card.addEventListener('click', pick);
+      card.addEventListener('focusin', pick);
+    });
+
+    var savedPlan = null;
+    try { savedPlan = sessionStorage.getItem(planKey); } catch (e) {}
+    var savedCard = priceCards.filter(function (c) { return c.getAttribute('data-plan') === savedPlan; })[0];
+    if (savedCard) highlight(savedCard);
+  }
+
   /* ---- Contact form validation ---- */
   var form = document.getElementById('contactForm');
   if (form) {
