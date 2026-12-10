@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Webb AI</title>
+<meta name="description" content="Book a free 30-minute call with Webb AI. Practical AI advice for UK small and medium-sized businesses — no obligation, no jargon.">
+<link rel="canonical" href="https://webbai.co.uk/contact.html">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact | Webb AI">
+<meta property="og:description" content="Book a free 30-minute AI call for your business.">
+<meta property="og:url" content="https://webbai.co.uk/contact.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-brand"><a href="index.html">Webb AI</a></div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </div>
+      <div class="nav-toggle-wrap">
+        <button id="mobile-menu-btn" class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </div>
+</nav>
+
+<main id="main">
+
+  <section class="hero hero-sm">
+    <div class="container">
+      <h1>Let's have a proper conversation</h1>
+      <p class="lede">Tell us the thing that eats the most time in your business. We reply within one working day, usually with a couple of thoughts before we've even met.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="form-grid">
+
+        <div>
+          <div id="formStatus" class="form-status" aria-live="polite"></div>
+
+          <!-- ============================================================
+               The form is handled by Netlify Forms (the site is hosted on
+               Netlify, which is static — PHP does not run there). Netlify
+               captures submissions at deploy time from the name/data-netlify
+               attributes below; email notifications are configured in the
+               Netlify dashboard under Forms > Settings.
+               If you ever move to PHP hosting, see README.md section 6.
+               ============================================================ -->
+          <form id="contactForm" name="contact" method="post"
+                data-netlify="true" netlify-honeypot="website"
+                action="/contact.html?sent=1" novalidate>
+            <input type="hidden" name="form-name" value="contact">
+
+            <div class="field-row">
+              <div class="field">
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="Your full name" required>
+                <span class="error"></span>
+              </div>
+              <div class="field">
+                <label for="company">Company</label>
+                <input type="text" id="company" name="company" autocomplete="organization" placeholder="Your business">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@yourbusiness.co.uk" required>
+                <span class="error"></span>
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="Optional">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="enquiry">What's this about?</label>
+                <select id="enquiry" name="enquiry">
+                  <option value="call">A free introductory call</option>
+                  <option value="voice">An AI voice agent</option>
+                  <option value="support">Ongoing voice support</option>
+                  <option value="training">Team training</option>
+                  <option value="other">Something else</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="size">Team size</label>
+                <select id="size" name="size">
+                  <option value="">Prefer not to say</option>
+                  <option value="1-4">1–4 people</option>
+                  <option value="5-20">5–20 people</option>
+                  <option value="21-50">21–50 people</option>
+                  <option value="51-250">51–250 people</option>
+                  <option value="250+">250+ people</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">What would you like to fix? *</label>
+              <textarea id="message" name="message" rows="6" required placeholder="For example: we miss calls when we're out on jobs, and by the time we ring back they've gone elsewhere."></textarea>
+              <span class="error"></span>
+            </div>
+
+            <!-- Honeypot: hidden from people, tempting to bots. Leave it empty. -->
+            <div class="hp" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field checkbox-field">
+              <div class="checkbox">
+                <input type="checkbox" id="consent" name="consent" required>
+                <label for="consent">I'm happy for Webb AI to use these details to reply to my enquiry.</label>
+              </div>
+              <span class="error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Send enquiry</button>
+            <p class="note mt-2">We reply within one working day, Monday to Friday. No mailing list, no follow-up sequence.</p>
+          </form>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <h3>Prefer email?</h3>
+            <p class="mb-0"><a href="mailto:jack@webbai.co.uk" class="arrow-link">jack@webbai.co.uk</a></p>
+          </div>
+          <div class="card">
+            <h3>Prefer to talk?</h3>
+            <p><a href="tel:+447495753952" class="arrow-link">+44 7495 753952</a></p>
+            <p class="note mb-0">Mon–Fri, 9am–5.30pm</p>
+          </div>
+          <div class="card">
+            <h3>What happens next</h3>
+            <ul class="list mb-0">
+              <li>We reply within one working day</li>
+              <li>A 30-minute call, no charge, no slides</li>
+              <li>A short written summary of what we'd suggest</li>
+              <li>You decide whether to go further</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Where we work</h3>
+            <p class="mb-0">Remotely across the UK, and on site where it helps — workshops and training tend to go better in a room.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-cols">
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#voice">AI Voice</a></li>
+          <li><a href="services.html#training">Team Training</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:jack@webbai.co.uk">jack@webbai.co.uk</a></li>
+          <li><a href="tel:+447495753952">+44 7495 753952</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; <span id="year">2026</span> Webb AI. All rights reserved.</div>
+      <div>webbai.co.uk</div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

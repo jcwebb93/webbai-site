@@ -1,0 +1,12 @@
+# Netlify redirects. Read by Netlify only — Apache/cPanel ignores this file
+# and uses .htaccess instead. Rules are matched top to bottom.
+
+# The old PHP handler cannot run on Netlify (static hosting), and its source
+# was being served as a downloadable file. Send anything still pointing at it
+# back to the contact page.
+/contact-handler.php    /contact.html   301
+
+# Project files that live in the folder but are not part of the public site.
+/README.md              /404.html       404
+/.htaccess              /404.html       404
+/tools/*                /404.html       404
